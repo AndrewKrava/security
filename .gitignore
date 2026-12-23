@@ -1,0 +1,31 @@
+# Build output
+/build/
+/build-*/
+/AppDir/
+
+# Downloaded tools (fetched by deploy scripts)
+/.appimage-tools/
+
+# Secret hardware key material and the local server store.
+# These are made at run time and must never be committed.
+device_key.priv
+device_key.pub
+device_pub.pem
+server_store/
+
+# Deploy artifacts
+*.AppImage
+*.zip
+
+# CMake leftovers (if any land outside build/)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*_autogen/
+
+# Editor / OS
+.vscode/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
