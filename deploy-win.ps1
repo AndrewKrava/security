@@ -51,7 +51,14 @@ param(
 $ErrorActionPreference = "Stop"
 
 if (-not $ExePath) {
-    $ExePath = "$PSScriptRoot\build\Release\appKeySignDemo.exe"
+    # Ninja (single-config) puts the exe in build\; Visual Studio (multi-config)
+    # puts it in build\Release\. Pick whichever one exists.
+    $candidates = @(
+        "$PSScriptRoot\build\appKeySignDemo.exe",
+        "$PSScriptRoot\build\Release\appKeySignDemo.exe"
+    )
+    $ExePath = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $ExePath) { $ExePath = $candidates[0] }
 }
 if (-not $OutDir) {
     $OutDir = "$PSScriptRoot\deploy-windows\KeySignDemo"
