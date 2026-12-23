@@ -45,6 +45,17 @@ if ($Clean -and (Test-Path $BuildDir)) {
     Remove-Item -Recurse -Force $BuildDir
 }
 
+# A build dir configured with a different generator (for example NMake Makefiles)
+# makes CMake refuse to switch to Ninja. Wipe it so the configure can start fresh.
+$Cache = Join-Path $BuildDir "CMakeCache.txt"
+if (Test-Path $Cache) {
+    $gen = Select-String -Path $Cache -Pattern "^CMAKE_GENERATOR:INTERNAL=(.*)$"
+    if ($gen -and $gen.Matches[0].Groups[1].Value -ne "Ninja") {
+        Write-Host "[INFO] Build dir uses generator '$($gen.Matches[0].Groups[1].Value)'; wiping for Ninja"
+        Remove-Item -Recurse -Force $BuildDir
+    }
+}
+
 $Prefix = "$QtDir;$OpenSslRoot"
 Write-Host "[INFO] CMAKE_PREFIX_PATH = $Prefix"
 
